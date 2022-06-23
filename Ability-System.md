@@ -62,9 +62,13 @@ However, if you are implementing a **passive ability**, you are allowed to liste
 TODO: implement focus
 
 **5) Create ability instance**
+
 TODO: Talk about how a scriptable object instance must be made as an asset for the ability to exist.
+
+**6) Add ability to ability manager**
+
+TODO: talk about how an ability pick up system is required to standardize the picking up of abilities but for testing, just call add ability to add the ability to the player.
+
 ## Example code
 TODO: show example ability implementation
 
-**6) Add ability to ability manager**
-TODO: talk about how an ability pick up system is required to standardize the picking up of abilities but for testing, just call add ability to add the ability to the player.
