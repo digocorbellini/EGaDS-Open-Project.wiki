@@ -41,7 +41,13 @@ TODO: short summary of what scriptable objects are (or link to unity resources) 
 ## Typical Workflow
 **1) Create an ability script**
 
-Create a new class named after your ability and extend the `Ability` class. This is the class in which you will be placing your ability implementation. The `Ability` class also extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]`
+Create a new class named after your ability and extend the `Ability` class. This is the class in which you will be placing your ability implementation. The `Ability` class also extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
+
+Example:
+```csharp
+[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]
+public class ABILITY_NAME_HERE : Ability { }
+```
 
 **2) Override desired methods**
 
