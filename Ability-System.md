@@ -3,6 +3,7 @@ In the game, the player should be able to pick up and drop abilities and when mu
 
 ## Files
 This system is made up of the following files:
+TODO: Add in the location of these files (create a directory for ability manger in Assets/scripts
 * Ability.cs - A script which defines the ability scriptable object.
 * AbilityManager.cs - A script which defines the ability manager component.
 * PlayerComponent.cs - A script which defines a C# class which holds all of the player's components.
@@ -10,10 +11,10 @@ This system is made up of the following files:
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the files shown above. 
-* Ability - a abstract class which all abilities should extend.
+* Ability - an abstract class which all abilities should extend.
 * PlayerComponents - a regular C# class which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
-* AbilityManager - a MonoBehaviour class which implements the an ability manager. This component will lie on the player gameObject.
-* PlayerMovement - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping).
+* AbilityManager - a MonoBehaviour class which implements the ability manager. This component will lie on the player gameObject.
+* PlayerMovement - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Found on the player gameObject.
 
 # How to use the system
 
@@ -22,10 +23,20 @@ There are two main types of abilities that are supported: **passive abilities** 
 
 **Standard abilities** are abilities which must be activated using the press of a key and the key used does not matter.
 
-**Passive abilities** are abilities which either are always active or abilities which require some sort of custom input (like jump) to function. There can only be one active passive ability at a time. 
+**Passive abilities** are abilities which either are always active or abilities which require some sort of custom input (like space for jump) to function. There can only be one active passive ability at a time. 
+
+Abilities have an `IsPassive` flag which will be used by the ability manager to differentiate between ability types. When you implement your ability make sure to set this flag accordingly (can be done through the inspector).
 
 ## Input system
 Since players can have multiple active abilities at once, the issue of selecting inputs comes into play. To solve this issue, the ability system has a set of **Hotkeys** which are just pre-determined keycodes that can be assigned to picked up abilities. A standard ability assigned to a hotkey will only be activated if that hotkey is pressed. Passive abilities are also assigned to Hotkeys, however, they must not use the Hotkey to activate. 
+
+As a programmer implementing an ability, you do not have to care about what Hotkey is assigned to your ability since that will be handled by the ability manager. In order to listen for input from the key, we have implemented some methods which you may use: `Get<key event type>()`, where "key event type" is a typical key events such as "KeyDown", "KeyUp", etc, are methods present in all abilities which will return true if the specific key event has occurred and false otherwise. Use it as you would a typical unity function such as `Input.GetKeyDown()` except no Keycode must be passed in.
+
+## Focus
+TODO: explain what focus is
+
+## Scriptable Objects
+TODO: short summary of what scriptable objects are (or link to unity resources) and then explain how this ties into this ability system (AKA the abilities are scriptable objects)
 
 ## Typical Workflow
 **1) Create an ability script**
@@ -54,3 +65,6 @@ TODO: implement focus
 TODO: Talk about how a scriptable object instance must be made as an asset for the ability to exist.
 ## Example code
 TODO: show example ability implementation
+
+**6) Add ability to ability manager**
+TODO: talk about how an ability pick up system is required to standardize the picking up of abilities but for testing, just call add ability to add the ability to the player.
