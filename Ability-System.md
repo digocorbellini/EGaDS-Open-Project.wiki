@@ -1,0 +1,2 @@
+# What is the system?
+In the game, the player should be able to pick up and drop abilities and when multiple abilities are picked up at once, their effects on the player should occur at the same time. The Ability System is the game system which allows for this to happen. This system provides a standard for ability implementations and allows programmers to interface with it through defined methods to add and remove abilities, to assign keys to abilities, and to determine the number of abilities that can be equipped at one time.
