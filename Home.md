@@ -1,4 +1,4 @@
-Welcome to the EGaDS!Open Project wiki!
+Welcome to the EGaDS! Open Project wiki!
 
 This wiki is intended to be like an instruction manual for programmers. Here you will find documentation on the various game systems that have been implemented by the administration team at EGaDS for programmers to use when implementing new features.
 
