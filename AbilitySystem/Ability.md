@@ -12,13 +12,6 @@ The following is an example ability that inherits this class. The example abilit
 [CreateAssetMenu(menuName = "Abilities/MyAbility")]
 public class MyAbility : Ability
 {
-    // By default IsPassive defaults to false
-    // but this is just for demonstration purposes
-    public new bool IsPassive = false;
-
-    // player speed will now be 20% faster!
-    public override double SpeedMultiplier => 1.2;
-
     [SerializeField]
     private float _cooldownTime = 1.0f;
 
@@ -26,11 +19,18 @@ public class MyAbility : Ability
 
     public override void AbilityStart(PlayerComponents player)
     {
-        // Do not need to call base.Start(player) as base method has no logic implemented
-        // (similar for Update and FixedUpdate)
+        // Do not need to call base.AbilityStart(player) as base method has no logic implemented
+        // (same is true for AbilityUpdate and AbilityFixedUpdate)
 
         // perform any setup logic for when the player first obtains the ability
         _timer = -1;
+
+        // By default IsPassive defaults to false
+        // but this is just for demonstration purposes
+        IsPassive = false;
+
+        // player speed will now be 20% faster!
+        SpeedMultiplier = 1.2;
     }
 
     public override void AbilityUpdate(PlayerComponents player)
@@ -67,13 +67,13 @@ public class MyAbility : Ability
 - `bool GetKeyDown()`: Returns true during the frame the user starts pressing down the key corresponding to this ability.
 - `bool GetKeyUp()`: Returns true during the frame the user releases the key corresponding to this ability.
 
-# Virtual Properties
+# Properties
 - `bool IsPassive`: Describes whether the ability is a passive or standard ability (See [Types of Abilities](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#types-of-abilities)).
 - `double SpeedMultiplier`: Multiplier applied to player left-right movement speed, in tiles per second.
 - `double JumpHeightAddend`: Number of tiles added to player jump height.
 - `double FallSpeedMultiplier`: Multiplier applied to the maximum speed the player falls at, in tiles per second.
 
 # Virtual Methods
-- `void Start(PlayerComponents player)`: Called when the player obtains the ability. Once this is called, `Update()` and `FixedUpdate()` will begin to be called.
-- `void Update(PlayerComponents player)`: Called every frame when the ability is held by the player.
-- `void FixedUpdate(PlayerComponents player)`: Called every fixed frame-rate frame defined by the physics system. Useful for performing operations that are required to be performed at a fixed frequency not dependent on user frame rate.
+- `void AbilityStart(PlayerComponents player)`: Called when the player obtains the ability. Once this is called, `Update()` and `FixedUpdate()` will begin to be called.
+- `void AbilityUpdate(PlayerComponents player)`: Called every frame when the ability is held by the player.
+- `void AbilityFixedUpdate(PlayerComponents player)`: Called every fixed frame-rate frame defined by the physics system. Useful for performing operations that are required to be performed at a fixed frequency not dependent on user frame rate.
