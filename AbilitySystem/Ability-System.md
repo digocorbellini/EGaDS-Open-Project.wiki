@@ -1,19 +1,24 @@
+### Table of Contents
+* [What is the system?](#what-is-the-system-)
+* [How to use the system](#how-to-use-the-system)
+* [Typical Workflow](#typical-workflow)
+
 # What is the system?
 In the game, players can pick up and drop abilities. When a player holds multiple abilities, their effects on the player occur at the same time. The Ability System is the game system which allows for this to happen. This system provides a standard for ability implementations and allows programmers to interface with a general ability manager through defined methods to add and remove abilities, assign keys to abilities, and determine the number of abilities that can be equipped at one time.
 
 ## Files <!--TODO: add link to directory and files on github-->
 This system is made up of the following files found in `Assets/Scripts/AbilitySystem/`: 
-* Ability.cs - Defines the ability scriptable object. 
-* AbilityManager.cs - Defines the ability manager component added to the player game object.
-* PlayerComponents.cs - Defines a C# struct which holds all of the player's components.
-* PlayerMovement.cs - Implements the player's default movement.
+* `Ability.cs` - Defines the ability scriptable object. 
+* `AbilityManager.cs` - Defines the ability manager component added to the player game object.
+* `PlayerComponents.cs` - Defines a C# struct which holds all of the player's components.
+* `PlayerMovement.cs` - Implements the player's default movement.
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the files shown above. 
-* [Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which all abilities should extend.
-* PlayerComponents - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
-* AbilityManager - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
-* PlayerMovement - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Attached to the player gameObject.
+* [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which all abilities should extend.
+* **PlayerComponents** - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
+* **AbilityManager** - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
+* **PlayerMovement** - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Attached to the player gameObject.
 
 # How to use the system
 
@@ -51,7 +56,7 @@ When many abilities can be active at once, there is always the risk of overlap d
 
 TODO: implement focus and discuss how to interface with it here
 
-## Typical Workflow
+# Typical Workflow
 **1) Create an ability script**
 
 Create a new class named after your ability and extend the `Ability` class. This is the class in which you will be placing your ability implementation. The `Ability` class also extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
