@@ -9,12 +9,12 @@ The `Ability` abstract class is part of the [Ability System](https://github.com/
 The following is an example ability that inherits this class. The example ability pushes up for 1 second. For a more detailed workflow, check [here](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#typical-workflow)
 
 ```csharp
-[CreateAssetMenu]
+[CreateAssetMenu(menuName = "Abilities/MyAbility")]
 public class MyAbility : Ability
 {
     // By default IsPassive defaults to false
     // but this is just for demonstration purposes
-    public override bool IsPassive => false;
+    public new bool IsPassive = false;
 
     // player speed will now be 20% faster!
     public override double SpeedMultiplier => 1.2;
@@ -24,7 +24,7 @@ public class MyAbility : Ability
 
     private float _timer;
 
-    public override void Start(PlayerComponents player)
+    public override void AbilityStart(PlayerComponents player)
     {
         // Do not need to call base.Start(player) as base method has no logic implemented
         // (similar for Update and FixedUpdate)
@@ -33,17 +33,27 @@ public class MyAbility : Ability
         _timer = -1;
     }
 
-    public override void Update(PlayerComponents player)
+    public override void AbilityUpdate(PlayerComponents player)
     {
         // Use GetKeyDown() to check if the player pressed the key corresponding to this ability
-        if (_timer == -1 && GetKeyDown()) _timer = _cooldownTime;
+        if (_timer == -1 && GetKeyDown()) 
+        {
+            _timer = _cooldownTime;
+            // set focus so no other ability can be activated while this one is
+            player.AbilityManager.Focus = this; 
+        }
 
         if (_timer > 0) 
         {
             // make player move up for 1 second until timer reaches 0
-            player.GameObject.transform.position += new Vector3(0, 5*Time.deltaTime);
+            player.PlayerObject.transform.position += new Vector3(0, 5*Time.deltaTime);
             _timer -= Time.deltaTime;
-            if (_timer <= 0) _timer = -1;
+            if (_timer <= 0) 
+            {
+                _timer = -1;
+                // unset focus so other abilities can be activated again
+                player.AbilityManager.Focus = null;
+            }
         }
     }
 }
