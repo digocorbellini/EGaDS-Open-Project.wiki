@@ -29,7 +29,7 @@ There are two main types of abilities that are supported: **passive abilities** 
 
 Abilities have an "Is Passive" flag in the inspector which will be used by the ability manager to differentiate between ability types. When you implement your ability make sure to set this flag accordingly.
 
-[[./IsPassive|alt=is passive]]
+[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/IsPassive.png|alt=is passive]]
 
 ## Input system
 Since players can have multiple active abilities at once, the issue of selecting inputs comes into play. To solve this issue, the ability system has a set of **Hotkeys** which are just pre-determined keycodes that can be assigned to picked up abilities. A standard ability assigned to a hotkey will only be activated if that hotkey is pressed. Passive abilities are also assigned to hotkeys, however, they must not use the Hotkey to activate.
