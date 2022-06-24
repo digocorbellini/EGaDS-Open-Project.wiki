@@ -1,41 +1,47 @@
 # What is the system?
-In the game, the player should be able to pick up and drop abilities and when multiple abilities are picked up at once, their effects on the player should occur at the same time. The Ability System is the game system which allows for this to happen. This system provides a standard for ability implementations and allows programmers to interface with a general ability manager through defined methods to add and remove abilities, to assign keys to abilities, and to determine the number of abilities that can be equipped at one time.
+In the game, players can pick up and drop abilities. When a player holds multiple abilities, their effects on the player occur at the same time. The Ability System is the game system which allows for this to happen. This system provides a standard for ability implementations and allows programmers to interface with a general ability manager through defined methods to add and remove abilities, assign keys to abilities, and determine the number of abilities that can be equipped at one time.
 
-## Files
-This system is made up of the following files found in `Assets/Scripts/AbilitySystem`:
-* Ability.cs - A script which defines the ability scriptable object. 
-* AbilityManager.cs - A script which defines the ability manager component.
-* PlayerComponent.cs - A script which defines a C# class which holds all of the player's components.
-* PlayerMovement.cs - A script which implements the player's default movement.
+## Files <!--TODO: add link to directory and files on github-->
+This system is made up of the following files found in `Assets/Scripts/AbilitySystem/`: 
+* Ability.cs - Defines the ability scriptable object. 
+* AbilityManager.cs - Defines the ability manager component added to the player game object.
+* PlayerComponents.cs - Defines a C# struct which holds all of the player's components.
+* PlayerMovement.cs - Implements the player's default movement.
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the files shown above. 
 * [Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which all abilities should extend.
-* PlayerComponents - a regular C# class which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
-* AbilityManager - a MonoBehaviour class which implements the ability manager. This component will lie on the player gameObject.
-* PlayerMovement - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Found on the player gameObject.
+* PlayerComponents - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
+* AbilityManager - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
+* PlayerMovement - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Attached to the player gameObject.
 
 # How to use the system
 
-## Types of abilities
+## Types of abilities 
+<!--
+james: I think it makes more sense(at least to the player) for something like double jump to be part of the standard abilities.
+We could have triggered abilities (any ability triggered by pressing a key) and passive abilities (always active abilities).
+Double jump would still get a key, its just that key will only be used for picking up/dropping the ability. (just like how regular passive abilities need a key to pick up/drop it).
+-->
 There are two main types of abilities that are supported: **passive abilities** and **standard abilities.**
+* **Standard abilities** are abilities which must be activated using the press of a key and the key used does not matter.
+* **Passive abilities** are abilities which either are always active or abilities which require some sort of custom input (like space for jump) to function. There can only be one active passive ability at a time. 
 
-**Standard abilities** are abilities which must be activated using the press of a key and the key used does not matter.
+Abilities have an "Is Passive" flag in the inspector which will be used by the ability manager to differentiate between ability types. When you implement your ability make sure to set this flag accordingly.
 
-**Passive abilities** are abilities which either are always active or abilities which require some sort of custom input (like space for jump) to function. There can only be one active passive ability at a time. 
-
-Abilities have an `IsPassive` flag which will be used by the ability manager to differentiate between ability types. When you implement your ability make sure to set this flag accordingly (can be done through the inspector).
+[[./IsPassive|alt=is passive]]
 
 ## Input system
-Since players can have multiple active abilities at once, the issue of selecting inputs comes into play. To solve this issue, the ability system has a set of **Hotkeys** which are just pre-determined keycodes that can be assigned to picked up abilities. A standard ability assigned to a hotkey will only be activated if that hotkey is pressed. Passive abilities are also assigned to hotkeys, however, they must not use the Hotkey to activate. 
+Since players can have multiple active abilities at once, the issue of selecting inputs comes into play. To solve this issue, the ability system has a set of **Hotkeys** which are just pre-determined keycodes that can be assigned to picked up abilities. A standard ability assigned to a hotkey will only be activated if that hotkey is pressed. Passive abilities are also assigned to hotkeys, however, they must not use the Hotkey to activate.
+<!--Should we create a new PassiveAbility abstract class that auto sets isPassive to true and hides the GetKey() methods from its children? We could also have a TriggeredAbility class that hides the modifiers, and both classes derive from Ability--> 
 
-As a programmer implementing an ability, you do not have to care about what Hotkey is assigned to your ability since that will be handled by the ability manager. In order to listen for input from the key, we have implemented some methods which you may use: `GetKeyDown()`, `GetKeyUp()`, and `GetKey()`. These methods take no parameters and return true if the specific key event has occurred for the assigned hotkey and false otherwise. Use it as you would a typical unity function such as `Input.GetKeyDown()` except no Keycode must be passed in.
+As a programmer implementing an ability, you do not have to care about what Hotkey is assigned to your ability since that will be handled by the ability manager. In order to listen for input from the key, we have implemented some methods which you may use: `GetKeyDown()`, `GetKeyUp()`, and `GetKey()`. These methods take no parameters and return true if the specific key event has occurred for the assigned hotkey and false otherwise. Use it as you would with the typical [`GetKeyDown()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyDown.html), [`GetKeyUp()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyUp.html), and [`GetKey()`](https://docs.unity3d.com/ScriptReference/Input.GetKey.html) functions of Unity's [Input](https://docs.unity3d.com/ScriptReference/Input.html) class, except no Keycode must be passed in.
 
 Example: 
 ```csharp
 if (GetKeyDown())
 {
-    rb.velocity = new Vector2(rb.velocity.x, speed);
+    rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, speed);
 }
 ```
 
