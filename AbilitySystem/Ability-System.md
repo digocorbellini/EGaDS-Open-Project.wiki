@@ -41,9 +41,9 @@ if (GetKeyDown())
 
 ## Focus
 TODO: explain what focus is
+When many abilities can be active at once, there is always the risk of overlap during the activation of abilities. For example: during a dash, a double jump should not be able to occur until after the dash is complete. In order to solve this issue, the `AbilityManager` has a `Focus` attribute which allows abilities to grab the manager's "Focus." While in focus, that ability will be the only ability which will be active. That ability must then unacquire the manager's focus once it no longer requires focus. 
 
-## Scriptable Objects
-TODO: short summary of what scriptable objects are (or link to unity resources) and then explain how this ties into this ability system (AKA the abilities are scriptable objects)
+TODO: implement focus and discuss how to interface with it here
 
 ## Typical Workflow
 **1) Create an ability script**
