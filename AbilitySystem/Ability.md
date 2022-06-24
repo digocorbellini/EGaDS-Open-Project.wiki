@@ -17,35 +17,35 @@ public class MyAbility : Ability
     public override bool IsPassive => false;
 
     // player speed will now be 20% faster!
-	public override double SpeedMultiplier => 1.2;
+    public override double SpeedMultiplier => 1.2;
 
     [SerializeField]
     private float _cooldownTime = 1.0f;
 
     private float _timer;
 
-	public override void Start(PlayerComponents player)
-	{
+    public override void Start(PlayerComponents player)
+    {
         // Do not need to call base.Start(player) as base method has no logic implemented
         // (similar for Update and FixedUpdate)
 
         // perform any setup logic for when the player first obtains the ability
         _timer = -1;
-	}
+    }
 
-	public override void Update(PlayerComponents player)
-	{
+    public override void Update(PlayerComponents player)
+    {
         // Use GetKeyDown() to check if the player pressed the key corresponding to this ability
-		if (_timer == -1 && GetKeyDown()) _timer = _cooldownTime;
+        if (_timer == -1 && GetKeyDown()) _timer = _cooldownTime;
 
         if (_timer > 0) 
         {
-			// make player move up for 1 second until timer reaches 0
+            // make player move up for 1 second until timer reaches 0
             player.GameObject.transform.position += new Vector3(0, 5*Time.deltaTime);
             _timer -= Time.deltaTime;
             if (_timer <= 0) _timer = -1;
         }
-	}
+    }
 }
 ```
 
