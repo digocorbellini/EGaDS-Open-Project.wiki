@@ -29,16 +29,14 @@ james: I think it makes more sense(at least to the player) for something like do
 We could have triggered abilities (any ability triggered by pressing a key) and passive abilities (always active abilities).
 Double jump would still get a key, its just that key will only be used for picking up/dropping the ability. (just like how regular passive abilities need a key to pick up/drop it).
 -->
-There are two main types of abilities that are supported: **passive abilities** and **standard abilities.**
-* **Standard abilities** are abilities which must be activated using the press of a key and the key used does not matter.
-* **Passive abilities** are abilities which either are always active or abilities which require some sort of custom input (like space for jump) to function. There can only be one active passive ability at a time. 
+There are two main types of abilities that are supported: **Triggered abilities** and **Passive abilities.**
+* **Triggered abilities** are abilities which must be activated using the press of a hotkey (checkout the [input system](#input-system)).
+* **Passive abilities** are abilities which do not require any input from the player.  
 
-Abilities have an "Is Passive" flag in the inspector which will be used by the ability manager to differentiate between ability types. When you implement your ability make sure to set this flag accordingly:
-
-[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/IsPassive.png|width=400px]]
+When creating your ability, you must extend either the `TriggeredAbility` or the `PassiveAbility` class depending on the type of ability you wish to implement. 
 
 ## Input system
-Since players can have multiple active abilities at once, the issue of selecting inputs comes into play. To solve this issue, the ability system has a set of **Hotkeys** which are just pre-determined keycodes that can be assigned to picked up abilities. A standard ability assigned to a hotkey will only be activated if that hotkey is pressed. Passive abilities are also assigned to hotkeys, however, they must not use the Hotkey to activate.
+Since players can have multiple active triggered abilities at once, the issue of selecting inputs comes into play. To solve this issue, the ability system has a set of **Hotkeys** which are just pre-determined keycodes that can be assigned to picked up abilities. A triggered ability assigned to a hotkey will only be activated if that hotkey is pressed. Passive abilities are also assigned to hotkeys, however, they must not use the Hotkey to activate.
 <!--Should we create a new PassiveAbility abstract class that auto sets isPassive to true and hides the GetKey() methods from its children? We could also have a TriggeredAbility class that hides the modifiers, and both classes derive from Ability--> 
 
 As a programmer implementing an ability, you do not have to care about what Hotkey is assigned to your ability since that will be handled by the ability manager. In order to listen for input from the key, we have implemented some methods which you may use: `GetKeyDown()`, `GetKeyUp()`, and `GetKey()`. These methods take no parameters and return true if the specific key event has occurred for the assigned hotkey and false otherwise. Use it as you would with the typical [`GetKeyDown()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyDown.html), [`GetKeyUp()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyUp.html), and [`GetKey()`](https://docs.unity3d.com/ScriptReference/Input.GetKey.html) functions of Unity's [Input](https://docs.unity3d.com/ScriptReference/Input.html) class, except no Keycode must be passed in.
@@ -73,12 +71,12 @@ public override void AbilityUpdate(PlayerComponents player)
 # Typical Workflow
 **1) Create an ability script**
 
-Create a new class named after your ability and extend the `Ability` class. This is the class in which you will be placing your ability implementation. The `Ability` class also extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
+Create a new class named after your ability and extend either the `TriggeredAbility` or the `PassiveAbility` class depending on what type of ability you wish to implement. This is the class in which you will be placing your ability implementation. Both ability classes extend `Ability` which extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
 
 Example:
 ```csharp
 [CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]
-public class ABILITY_NAME_HERE : Ability { }
+public class ABILITY_NAME_HERE : TriggeredAbility { }
 ```
 
 **2) Override desired methods**
@@ -102,9 +100,7 @@ If an ability wants to use the modified movement constants, they can be accessed
 
 **3) Get player input**
 
-As mentioned in the section of this wiki page about [input](#input-system), you as the programmer do not have to worry about what keys are used to activate a **standard ability**. In order to listen for the press of an assigned hotkey, each ability has a method called `Get<key event type>()` which can be used to listen for events relating to the assigned hotkey.
-
-However, if you are implementing a **passive ability**, you are allowed to listen for any input you want. You must also set the ability's `IsPassive` flag to true.
+As mentioned in the section of this wiki page about [input](#input-system), you as the programmer do not have to worry about what keys are used to activate a **triggered ability**. In order to listen for the press of an assigned hotkey, each ability has a method called `Get<key event type>()` which can be used to listen for events relating to the assigned hotkey.
 
 **4) Acquire focus**
 
