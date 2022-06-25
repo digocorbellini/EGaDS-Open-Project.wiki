@@ -51,10 +51,23 @@ if (GetKeyDown())
 ```
 
 ## Focus
-TODO: explain what focus is
-When many abilities can be active at once, there is always the risk of overlap during the activation of abilities. For example: during a dash, a double jump should not be able to occur until after the dash is complete. In order to solve this issue, the `AbilityManager` has a `Focus` attribute which allows abilities to grab the manager's "Focus." While in focus, that ability will be the only ability which will be active. That ability must then unacquire the manager's focus once it no longer requires focus. 
+When many abilities can be active at once, there is always the risk of overlap during the activation of abilities. For example: during a dash, a double jump should not be able to occur until after the dash is complete. In order to solve this issue, the `AbilityManager` has a `Focus` attribute which allows the focused ability to be the only ability active. That ability must then unacquire the manager's focus once it no longer requires focus. 
 
-TODO: implement focus and discuss how to interface with it here
+To acquire the ability manager's focus, an ability should call the `AcquireFocus()` method in `AbilityManager`. True is returned if the ability is successfully focused and false otherwise. To unacquire focus, the same ability which is currently holding the focus must call `UnacquireFocus()`. True is returned if the ability is successfully unfocused and false otherwise.
+
+Example:
+```csharp
+public override void AbilityUpdate(PlayerComponents player)
+{
+    if (player.abilityManager.AcquireFocus(this))
+    {
+        // ability logic
+        // ...
+      
+        player.abilityManager.UnacquireFocus(this);
+    }
+}
+```
 
 # Typical Workflow
 **1) Create an ability script**
@@ -73,7 +86,18 @@ In the ability abstract class, we have provided multiple virtual methods for you
 
 `AbilityStart()`, `AbilityUpdate()`, and `AbilityFixedUpdate()` are meant to be treated like their MonoBehaviour equivalent `Start()`, `Update()`, and `FixedUpdate()` methods. The goal is for you to program as if you were just creating a regular unity component using a MonoBehaviour script. This means you are also free to declare any new public or private variables you see fit. An essential difference is that the three ability functions mentioned all take in a `PlayerComponents` object. This object is meant to give you references to all of the components found on the player without having a reference to the player game object and without the need to call `GetComponent()`.
 
-Abilities also have a `Get<name of default movement constant>Multiplier()` methods which can be overridden if you wish to change any of the default movement constants. For example, a method such as `GetSpeedMultiplier()` would multiply the default movement constant by the returned multiplier. 
+**2.5) Override default player movement**
+
+Abilities also have the ability to override the player's default movement. This is achieved through the modification of the constant values used for movement. Here are the values available to abilities:
+* Speed Multiplier - factor applied to the player's movement speed
+* Jump Height Addend - Height added to the player's jump height in terms of tiles
+* Fall Speed Multiplier - factor applied to the player's fall speed
+These values may be set in either the inspector or programmatically. 
+
+If an ability wants to use the modified movement constants, they can be accessed through the following `AbilityManager` methods:
+* `GetSpeedMultiplier()`
+* `GetJumpHeightAddend()`
+* `GetFallSpeedMultiplier()`
 
 **3) Get player input**
 
@@ -81,18 +105,84 @@ As mentioned in the section of this wiki page about input, you as the programmer
 
 However, if you are implementing a **passive ability**, you are allowed to listen for any input you want. You must also set the ability's `IsPassive` flag to true.
 
-**4) (OPTIONAL) Aquire focus**
+**4) Acquire focus**
 
-TODO: implement focus
+If your ability requires that no other abilities occur during the activation of your ability, acquire the ability manager's focus. Learn more about how what focus is in the Focus section of this document.
 
 **5) Create ability instance**
 
-TODO: Talk about how a scriptable object instance must be made as an asset for the ability to exist.
+Abilities are scriptable objects. This means that to create an instance of your ability, you must do so in the unity file explorer. You do so by right-clicking in the file explorer, going to create, going to ability, and selecting the name of your ability, as shown below:
+
+![image](https://user-images.githubusercontent.com/68402662/175760624-87a7882b-14a4-4154-b59d-1f1bf3b22bf5.png)
+
+You can now modify any properties of your ability in the inspector, as shown below:
+
+![image](https://user-images.githubusercontent.com/68402662/175760671-81efdd76-b1c9-4eb2-b520-855a227e286f.png)
 
 **6) Add ability to ability manager**
 
-TODO: talk about how an ability pick up system is required to standardize the picking up of abilities but for testing, just call add ability to add the ability to the player.
+Now that you have an instance of your ability, you might want to test it. To see it's effect you will have to add your ability to the ability manager found on a player game object. The player game object must have a rigidbody, a collider, and an `AbilityManager` component. You must acquire a reference to the player object and then call "AddAbility()" on the `AbilityManager` component to successfully add your ability to the active list of abilities. 
 
-## Example code
-TODO: show example ability implementation
+## Example ability code
+```csharp
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+
+[CreateAssetMenu(menuName = "Abilities/ExampleAbility")]
+public class ExampleAbility : Ability
+{
+    [SerializeField]
+    private float _cooldownTime = 1.0f;
+
+    [SerializeField]
+    private float _riseSpeed = 5.0f;
+
+    private float _timer;
+
+    public override void AbilityStart(PlayerComponents player)
+    {
+        // Do not need to call base.AbilityStart(player) as base method has no logic implemented
+        // (same is true for AbilityUpdate and AbilityFixedUpdate)
+
+        // perform any setup logic for when the player first obtains the ability
+        _timer = -1;
+    }
+
+    public override void AbilityUpdate(PlayerComponents player)
+    {
+        // Use GetKeyDown() to check if the player pressed the key corresponding to this ability
+        if (_timer == -1 && GetKeyDown()) 
+        {
+            // set focus so no other ability can be activated while this one is
+            if (player.abilityManager.AcquireFocus(this))
+            {
+                // if focus was successfully acquired:
+                _timer = _cooldownTime;
+                FallSpeedMultiplier = 0;
+                // player.rigidbody.velocity = new Vector2(player.rigidbody.velocity.x, 0);
+            }
+            
+        }
+
+        if (_timer > 0) 
+        {
+            // make player move up for 1 second until timer reaches 0
+            player.transform.position += new Vector3(0, _riseSpeed*Time.deltaTime);
+            _timer -= Time.deltaTime;
+            if (_timer <= 0) 
+            {
+                // unset focus so other abilities can be activated again
+                if (player.abilityManager.UnacquireFocus(this))
+                {
+                    // if focus was successfully unacquired:
+                    _timer = -1;
+                    FallSpeedMultiplier = 1;
+                }
+            }
+        }
+    }
+}
+```
 
