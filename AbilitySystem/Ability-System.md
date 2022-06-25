@@ -124,6 +124,8 @@ You can now modify any properties of your ability in the inspector, as shown bel
 Now that you have an instance of your ability, you might want to test it. To see it's effect you will have to add your ability to the ability manager found on a player game object. The player game object must have a rigidbody, a collider, and an `AbilityManager` component. You must acquire a reference to the player object and then call "AddAbility()" on the `AbilityManager` component to successfully add your ability to the active list of abilities. 
 
 ## Example ability code
+The following example code shown below is found in `Scripts/AbilitySystem/Example`. There you can also find an example scriptable object and an example scene with this ability in use.
+
 ```csharp
 using System.Collections;
 using System.Collections.Generic;
