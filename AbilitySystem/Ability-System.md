@@ -89,6 +89,8 @@ In the ability abstract class, we have provided multiple virtual methods for you
 
 `AbilityStart()`, `AbilityUpdate()`, and `AbilityFixedUpdate()` are meant to be treated like their MonoBehaviour equivalent `Start()`, `Update()`, and `FixedUpdate()` methods. The goal is for you to program as if you were just creating a regular unity component using a MonoBehaviour script. This means you are also free to declare any new public or private variables you see fit. An essential difference is that the three ability functions mentioned all take in a `PlayerComponents` object. This object is meant to give you references to all of the components found on the player without having a reference to the player game object and without the need to call `GetComponent()`.
 
+In addition to the typical Monobehaviour methods, we have added an `AbilityEnd()` method which also takes in a `PlayerComponents` object and is called by the ability manager whenever the ability is removed from the list of active abilities. 
+
 **2.5) Override default player movement**
 
 Abilities also have the ability to override the player's default movement. This is achieved through the modification of the constant values used for movement. Here are the values available to abilities:
