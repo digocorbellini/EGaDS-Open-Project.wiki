@@ -114,7 +114,7 @@ Abilities are scriptable objects. This means that to create an instance of your 
 
 You can now modify any properties of your ability in the inspector, as shown below:
 
-![image](https://user-images.githubusercontent.com/68402662/175760671-81efdd76-b1c9-4eb2-b520-855a227e286f.png)
+![image](https://user-images.githubusercontent.com/68402662/175787411-b2dfc0be-e937-427b-928c-4bfcf5135782.png)
 
 **6) Add ability to ability manager**
 
