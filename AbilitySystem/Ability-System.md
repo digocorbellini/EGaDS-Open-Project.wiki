@@ -101,7 +101,7 @@ If an ability wants to use the modified movement constants, they can be accessed
 
 **3) Get player input**
 
-As mentioned in the section of this wiki page about [input](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system), you as the programmer do not have to worry about what keys are used to activate a **standard ability**. In order to listen for the press of an assigned hotkey, each ability has a method called `Get<key event type>()` which can be used to listen for events relating to the assigned hotkey.
+As mentioned in the section of this wiki page about [input](#input-system), you as the programmer do not have to worry about what keys are used to activate a **standard ability**. In order to listen for the press of an assigned hotkey, each ability has a method called `Get<key event type>()` which can be used to listen for events relating to the assigned hotkey.
 
 However, if you are implementing a **passive ability**, you are allowed to listen for any input you want. You must also set the ability's `IsPassive` flag to true.
 
