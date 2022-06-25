@@ -10,13 +10,17 @@ In the game, players can pick up and drop abilities. When a player holds multipl
 <!--TODO: add link to directory and files on github-->
 This system is made up of the following files found in `Assets/Scripts/AbilitySystem/`: 
 * `Ability.cs` - Defines the ability scriptable object. 
+* `PassiveAbility.cs` - Defines the passive ability scriptable object.
+* `TriggeredAbility.cs` - Defines the triggered ability scriptable object.
 * `AbilityManager.cs` - Defines the ability manager component added to the player game object.
 * `PlayerComponents.cs` - Defines a C# struct which holds all of the player's components.
 * `PlayerMovement.cs` - Implements the player's default movement.
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#Files) shown above. 
-* [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which all abilities should extend.
+* [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which defines the basic components of an ability.
+* **TriggeredAbility** - an abstract class which all **triggered abilities** must extend.
+* **PassiveAbility** - an abstract class which all **passive abilities** must extend.
 * **PlayerComponents** - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
 * **AbilityManager** - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
 * **PlayerMovement** - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Attached to the player gameObject.
@@ -130,7 +134,7 @@ using UnityEngine;
 
 
 [CreateAssetMenu(menuName = "Abilities/ExampleAbility")]
-public class ExampleAbility : Ability
+public class ExampleAbility : TriggeredAbility
 {
     [SerializeField]
     private float _cooldownTime = 1.0f;
@@ -139,6 +143,7 @@ public class ExampleAbility : Ability
     private float _riseSpeed = 5.0f;
 
     private float _timer;
+    private float _savedFallSpeedMultiplier;
 
     public override void AbilityStart(PlayerComponents player)
     {
@@ -159,6 +164,7 @@ public class ExampleAbility : Ability
             {
                 // if focus was successfully acquired:
                 _timer = _cooldownTime;
+                _savedFallSpeedMultiplier = FallSpeedMultiplier;
                 FallSpeedMultiplier = 0;
                 // player.rigidbody.velocity = new Vector2(player.rigidbody.velocity.x, 0);
             }
@@ -177,7 +183,7 @@ public class ExampleAbility : Ability
                 {
                     // if focus was successfully unacquired:
                     _timer = -1;
-                    FallSpeedMultiplier = 1;
+                    FallSpeedMultiplier = _savedFallSpeedMultiplier;
                 }
             }
         }
