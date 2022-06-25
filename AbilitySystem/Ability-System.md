@@ -14,7 +14,7 @@ This system is made up of the following files found in `Assets/Scripts/AbilitySy
 * `PlayerMovement.cs` - Implements the player's default movement.
 
 ## Declarations
-Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#files) shown above. 
+Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#Files) shown above. 
 * [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which all abilities should extend.
 * **PlayerComponents** - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
 * **AbilityManager** - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
