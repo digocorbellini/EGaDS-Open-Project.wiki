@@ -6,7 +6,8 @@
 # What is the system?
 In the game, players can pick up and drop abilities. When a player holds multiple abilities, their effects on the player occur at the same time. The Ability System is the game system which allows for this to happen. This system provides a standard for ability implementations and allows programmers to interface with a general ability manager through defined methods to add and remove abilities, assign keys to abilities, and determine the number of abilities that can be equipped at one time.
 
-## Files <!--TODO: add link to directory and files on github-->
+## Files 
+<!--TODO: add link to directory and files on github-->
 This system is made up of the following files found in `Assets/Scripts/AbilitySystem/`: 
 * `Ability.cs` - Defines the ability scriptable object. 
 * `AbilityManager.cs` - Defines the ability manager component added to the player game object.
