@@ -1,63 +1,17 @@
 # Description
 
-The `Ability` abstract class is part of the [Ability System](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System). `Ability` is the base class of all abilities that define how the player moves.
+The `Ability` abstract class is part of the [Ability System](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System). `Ability` is the base class of all abilities that define how the player moves. Abilities however, should not extend the `Ability` class but instead extend either the `TriggeredAbility` or the `PassiveAbility` classes. For more information on ability types, look at this section on [Types of Abilities](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#types-of-abilities).
 
-`Ability` inherits from [`ScriptableObject`](https://docs.unity3d.com/ScriptReference/ScriptableObject.html). Thus, by adding the `CreateAssetMenu` attribute, abilities can be attached to a game object in the inspector as an asset. (See Unity documentation for `ScriptableObject` for more info)
-
-# Example
-
-The following is an example ability that inherits this class. The example ability pushes the player upwards for 1 second. For a more detailed workflow, check [here](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#typical-workflow)
-
-```csharp
-[CreateAssetMenu(menuName = "Abilities/MyAbility")]
-public class MyAbility : Ability
-{
-    [SerializeField]
-    private float _cooldownTime = 1.0f;
-
-    [SerializeField]
-    private float _riseSpeed = 5.0f;
-
-    private float _timer;
-
-    public override void AbilityStart(PlayerComponents player)
-    {
-        _timer = -1;
-    }
-
-    public override void AbilityUpdate(PlayerComponents player)
-    {
-        // When player presses the corresponding key to this ability, start the timer
-        if (_timer == -1 && GetKeyDown()) 
-            if (player.abilityManager.AcquireFocus(this))
-                _timer = _cooldownTime;
-
-        // make player move up for 1 second until timer reaches 0
-        if (_timer > 0) 
-        {
-            player.transform.position += new Vector3(0, _riseSpeed*Time.deltaTime);
-            _timer -= Time.deltaTime;
-            if (_timer <= 0) 
-                if (player.abilityManager.UnacquireFocus(this))
-                    _timer = -1;
-        }
-    }
-}
-```
+`Ability` inherits from [`ScriptableObject`](https://docs.unity3d.com/ScriptReference/ScriptableObject.html). Thus, by adding the `CreateAssetMenu` attribute, abilities can be attached to a game object in the inspector as an asset. (See Unity documentation for `ScriptableObject` for more info).
 
 # Properties
 - `int SlotIndex`: The slot index the ability is held in. If equal to `-1`, then the ability is not in a slot.
-- `bool IsPassive`: Describes whether the ability is a passive or standard ability (See [Types of Abilities](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#types-of-abilities)).
 - `float SpeedMultiplier`: Multiplier applied to player left-right movement speed, in tiles per second.
 - `float JumpHeightAddend`: Number of tiles added to player jump height.
 - `float FallSpeedMultiplier`: Multiplier applied to the maximum speed the player falls at, in tiles per second.
-
-# Public Methods
-- `bool GetKey()`: Returns true while the user holds down the key corresponding to this ability.
-- `bool GetKeyDown()`: Returns true during the frame the user starts pressing down the key corresponding to this ability.
-- `bool GetKeyUp()`: Returns true during the frame the user releases the key corresponding to this ability.
 
 # Virtual Methods
 - `void AbilityStart(PlayerComponents player)`: Called when the player obtains the ability. Once this is called, `Update()` and `FixedUpdate()` will begin to be called.
 - `void AbilityUpdate(PlayerComponents player)`: Called every frame when the ability is held by the player.
 - `void AbilityFixedUpdate(PlayerComponents player)`: Called every fixed frame-rate frame defined by the physics system. Useful for performing operations that are required to be performed at a fixed frequency not dependent on user frame rate.
+- `void AbilityEnd(PlayerComponents player)`: Called when the player loses the ability.
