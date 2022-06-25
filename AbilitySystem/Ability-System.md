@@ -14,7 +14,7 @@ This system is made up of the following files found in `Assets/Scripts/AbilitySy
 * `PlayerMovement.cs` - Implements the player's default movement.
 
 ## Declarations
-Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the files shown above. 
+Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#files-) shown above. 
 * [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which all abilities should extend.
 * **PlayerComponents** - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
 * **AbilityManager** - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
@@ -101,13 +101,13 @@ If an ability wants to use the modified movement constants, they can be accessed
 
 **3) Get player input**
 
-As mentioned in the section of this wiki page about input, you as the programmer do not have to worry about what keys are used to activate a **standard ability**. In order to listen for the press of an assigned hotkey, each ability has a method called `Get<key event type>()` which can be used to listen for events relating to the assigned hotkey.
+As mentioned in the section of this wiki page about [input](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system), you as the programmer do not have to worry about what keys are used to activate a **standard ability**. In order to listen for the press of an assigned hotkey, each ability has a method called `Get<key event type>()` which can be used to listen for events relating to the assigned hotkey.
 
 However, if you are implementing a **passive ability**, you are allowed to listen for any input you want. You must also set the ability's `IsPassive` flag to true.
 
 **4) Acquire focus**
 
-If your ability requires that no other abilities occur during the activation of your ability, acquire the ability manager's focus. Learn more about how what focus is in the Focus section of this document.
+If your ability requires that no other abilities occur during the activation of your ability, acquire the ability manager's focus. Learn more about how what focus is in the [Focus](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus) section of this document.
 
 **5) Create ability instance**
 
