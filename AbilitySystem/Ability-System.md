@@ -77,6 +77,8 @@ public override void AbilityUpdate(PlayerComponents player)
 
 Create a new class named after your ability and extend either the `TriggeredAbility` or the `PassiveAbility` class depending on what type of ability you wish to implement. This is the class in which you will be placing your ability implementation. Both ability classes extend `Ability` which extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
 
+This script must be placed in `Scripts/Abilities'.
+
 Example:
 ```csharp
 [CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]
@@ -114,7 +116,7 @@ If your ability requires that no other abilities occur during the activation of 
 
 **5) Create ability instance**
 
-Abilities are scriptable objects. This means that to create an instance of your ability, you must do so in the unity file explorer. You do so by right-clicking in the file explorer, going to create, going to ability, and selecting the name of your ability, as shown below:
+Abilities are scriptable objects. This means that to create an instance of your ability, you must do so in the unity file explorer. You do so by right-clicking in the file explorer, going to create, going to ability, and selecting the name of your ability, as shown below. This scriptable object must be placed in `ScriptableObjects/Abilities`.
 
 ![image](https://user-images.githubusercontent.com/68402662/175760624-87a7882b-14a4-4154-b59d-1f1bf3b22bf5.png)
 
