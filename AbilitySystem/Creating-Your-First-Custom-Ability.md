@@ -213,7 +213,7 @@ public override void AbilityEnd(PlayerComponents player)
 
 Now you're all done with the programming! Go back to Unity (again into the Abilities directory), right click, and select **Create** > **Abilities** > **MyAbility**. Now rename the new asset to a name of your choosing such as "MyAbility". Click on the asset, and look at the inspector panel. You should see something like this:
 
-[[../blob/main/Docs/AbilitySystem/MyAbilityInspector.png|width=400px]]
+!(Inspector Panel)[../blob/main/Docs/AbilitySystem/MyAbilityInspector.png|width=400px]
 
 You can now edit some of the values. Those values will be saved for the asset.
 
