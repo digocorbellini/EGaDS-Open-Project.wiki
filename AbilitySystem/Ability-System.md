@@ -8,7 +8,7 @@ In the game, players can pick up and drop abilities. When a player holds multipl
 
 ## Files 
 <!--TODO: add link to directory and files on github-->
-This system is made up of the following files found in [`Assets/Scripts/AbilitySystem/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem): 
+This system is made up of the following files found in [`Assets/Scripts/AbilitySystem/`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem): 
 * [`Ability.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Ability.cs) - Defines the ability scriptable object. 
 * [`PassiveAbility.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PassiveAbility.cs) - Defines the passive ability scriptable object.
 * [`TriggeredAbility.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/TriggeredAbility.cs) - Defines the triggered ability scriptable object.
