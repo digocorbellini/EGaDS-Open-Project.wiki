@@ -6,6 +6,12 @@
 - `KeyCode[] TRIGGERED_ABILITY_KEY_CODES`: Defines the hotkey for each triggered ability slot
 - `KeyCode[] PASSIVE_ABILITY_KEY_CODES`: Defines the hotkey for each passive ability slot
 
+# Propertie
+- `float SpeedMultiplier`: The total multiplier applied to left-right movement speed in tiles per second.
+- `float FallSpeedMultiplier`: The total multiplier applied to maximum fall speed in tiles per second.
+- `float JumpHeightAddend`: The total number of tiles added to jump height.
+- `int AirJumpAddend`: The total number of air jumps.
+
 # Methods
 
 - `bool AcquireFocus(Ability ability)`:  
@@ -28,15 +34,3 @@ Sets the number of triggered ability slots and returns any abilities removed.
 
 - `List<PassiveAbility> SetPassiveAbilityCount(int count)`:  
 Sets the number of passive ability slots and returns any abilities removed.
-
-- `float GetSpeedMultiplier()`:  
-Returns the total multiplier applied to left-right movement speed in tiles per second.
-
-- `float GetFallSpeedMultiplier()`:  
-Returns the total multiplier applied to maximum fall speed in tiles per second.
-
-- `float GetJumpHeightAddend()`:  
-Returns the total number of tiles added to jump height.
-
-- `int GetAirJumpAddend()`:  
-Returns the total number of air jumps.
