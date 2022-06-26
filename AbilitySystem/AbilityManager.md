@@ -7,10 +7,10 @@
 - `KeyCode[] PASSIVE_ABILITY_KEY_CODES`: Defines the hotkey for each passive ability slot
 
 # Methods
-| Signature | Description |
+| &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Signature &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Description |
 | --------- | ----------- |
 | `bool AcquireFocus(Ability ability)`:   | Acquire the focus on the passed in ability. When this is set, calls to `AbilityUpdate()` and `AbilityFixedUpdate()` of all other abilities will be blocked. See [Focus](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus) for more info. |
-| `UnacquireFocus(Ability ability)`:   | Unacquire the focus on the passed in ability. `AbilityUpdate()` and `AbilityFixedUpdate()` methods of other abilities will begin to be called again. See [Focus](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus) for more info. |
+| `bool UnacquireFocus(Ability ability)`:   | Unacquire the focus on the passed in ability. `AbilityUpdate()` and `AbilityFixedUpdate()` methods of other abilities will begin to be called again. See [Focus](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus) for more info. |
 | `bool AddAbility(Ability ability, int slotIndex)`:   | Adds `ability` at `slotIndex`. The type of `ability` will be used to infer which list it will be added to. Returns `false` if unable to add the ability. |
 | `TriggeredAbility RemoveTriggeredAbility(int slotIndex)`: | Removes and returns the ability at `slotIndex` of the triggered ability list.  |
 | `PassiveAbility RemovePassiveAbility(int slotIndex)`: | Removes and returns the ability at `slotIndex` of the triggered ability list. |
