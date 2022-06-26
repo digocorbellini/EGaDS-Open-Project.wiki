@@ -8,7 +8,7 @@ In the game, players can pick up and drop abilities. When a player holds multipl
 
 ## Files 
 <!--TODO: add link to directory and files on github-->
-This system is made up of the following files found in `Assets/Scripts/AbilitySystem/`: 
+This system is made up of the following files found in [`Assets/Scripts/AbilitySystem/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem): 
 * `Ability.cs` - Defines the ability scriptable object. 
 * `PassiveAbility.cs` - Defines the passive ability scriptable object.
 * `TriggeredAbility.cs` - Defines the triggered ability scriptable object.
@@ -16,15 +16,15 @@ This system is made up of the following files found in `Assets/Scripts/AbilitySy
 * `PlayerComponents.cs` - Defines a C# struct which holds all of the player's components.
 * `PlayerMovement.cs` - Implements the player's default movement.
 
-All ability scripts should be placed in `Scripts/Abilities` and all ability scriptable objects should be placed in `ScriptableObjects/Abilities`.  
+All ability scripts should be placed in [`Assets/Scripts/Abilities`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#Files) shown above. 
-* [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which defines the basic components of an ability.
+* [**Ability**](../Ability) - an abstract class which defines the basic components of an ability.
 * **TriggeredAbility** - an abstract class which all **triggered abilities** must extend.
 * **PassiveAbility** - an abstract class which all **passive abilities** must extend.
 * **PlayerComponents** - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
-* **AbilityManager** - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
+* [**AbilityManager**](../AbilityManager) - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
 * **PlayerMovement** - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Attached to the player gameObject.
 
 # How to use the system
@@ -76,7 +76,7 @@ public override void AbilityUpdate(PlayerComponents player)
 
 ## Guide/Example
 
-For a guide on how to make an example ability, check out [Creating Your First Custom Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Creating-Your-First-Custom-Ability). An example is provided in `Assets/Scripts/AbilitySystem/Example/`.
+For a guide on how to make an example ability, check out [Creating Your First Custom Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Creating-Your-First-Custom-Ability). An example is provided in [`Assets/Scripts/AbilitySystem/Example/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Example).
 
 # Typical Workflow 
 
@@ -84,7 +84,7 @@ For a guide on how to make an example ability, check out [Creating Your First Cu
 
 Create a new class named after your ability and extend either the `TriggeredAbility` or the `PassiveAbility` class depending on what type of ability you wish to implement. This is the class in which you will be placing your ability implementation. Both ability classes extend `Ability` which extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
 
-This script must be placed in `Scripts/Abilities`.
+This script must be placed in `Assets/Scripts/Abilities`.
 
 Example:
 ```csharp
