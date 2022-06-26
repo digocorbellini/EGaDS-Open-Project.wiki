@@ -7,8 +7,15 @@ The `Ability` abstract class is part of the [Ability System](https://github.com/
 # Properties
 - `int SlotIndex`: The slot index the ability is held in. If equal to `-1`, then the ability is not in a slot.
 - `float SpeedMultiplier`: Multiplier applied to player left-right movement speed, in tiles per second.
-- `float JumpHeightAddend`: Number of tiles added to player jump height.
 - `float FallSpeedMultiplier`: Multiplier applied to the maximum speed the player falls at, in tiles per second.
+- `float JumpHeightAddend`: Number of tiles added to player jump height.
+- `float AirJumpAddend`: Number of extra jumps the player can perform in the air.
+
+# Protected Methods in TriggeredAbility
+- `bool GetKeyCode()`: Returns the hotkey corresponding to the ability.
+- `bool GetKey()`: Analogous to [`InputGetKey()`](https://docs.unity3d.com/ScriptReference/Input.GetKey.html) for the ability's hotkey.
+- `bool GetKeyDown()`: Analogous to [`GetKeyDown()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyDown.html) for the ability's hotkey.
+- `bool GetKeyUp()`: Analogous to [`GetKeyUp()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyUp.html) for the ability's hotkey.
 
 # Virtual Methods
 - `void AbilityStart(PlayerComponents player)`: Called when the player obtains the ability. Once this is called, `Update()` and `FixedUpdate()` will begin to be called.

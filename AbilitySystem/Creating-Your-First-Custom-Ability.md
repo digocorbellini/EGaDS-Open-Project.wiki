@@ -85,7 +85,7 @@ public override void AbilityStart(PlayerComponents player)
 
 Since we want to activate the ability by a key press, we can check for keyboard input every frame using the `AbilityUpdate()` method, which is run every frame while the player holds the ability.
 
-Next, we can use the `GetKeyDown()` method provided by the TriggeredAbility class to check if the player just started pressing down the desired key for our ability in the current frame. For more information on the input system for abilities, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system). 
+Next, we can use the `GetKeyDown()` method provided by the TriggeredAbility class (not available in PassiveAbility) to check if the player just started pressing down the desired key for our ability in the current frame. For more information on the input system for abilities, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system). 
 
 Once we detect a key press, we should perform some logic:
 * Set `_isRising` to `true` to mark that the ability has been activated.
