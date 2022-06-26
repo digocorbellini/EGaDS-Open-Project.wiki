@@ -6,7 +6,7 @@
 - `KeyCode[] TRIGGERED_ABILITY_KEY_CODES`: Defines the hotkey for each triggered ability slot
 - `KeyCode[] PASSIVE_ABILITY_KEY_CODES`: Defines the hotkey for each passive ability slot
 
-# Propertie
+# Properties
 - `float SpeedMultiplier`: The total multiplier applied to left-right movement speed in tiles per second.
 - `float FallSpeedMultiplier`: The total multiplier applied to maximum fall speed in tiles per second.
 - `float JumpHeightAddend`: The total number of tiles added to jump height.
