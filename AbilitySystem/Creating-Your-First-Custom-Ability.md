@@ -225,7 +225,7 @@ If you want to add your ability to the player programmatically:
 1. Get a reference to the AbilityManager component on the player
 2. Create a SerializeField ability so you can get a reference to your ability through the inspector
 3. Call `abilityManager.SetTriggeredAbilityCount(count)` or `abilityManager.setPassiveAbilityCount(count)` to make sure there is enough space to add an ability
-4. Call `abilityManager.AddAbility(ability, index)` (make sure index < `count`)
+4. Call `abilityManager.AddAbility(ability, index)` (make sure `index < count`)
 
 [[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
 
