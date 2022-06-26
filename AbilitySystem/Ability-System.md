@@ -16,6 +16,8 @@ This system is made up of the following files found in `Assets/Scripts/AbilitySy
 * `PlayerComponents.cs` - Defines a C# struct which holds all of the player's components.
 * `PlayerMovement.cs` - Implements the player's default movement.
 
+All ability scripts should be placed in `Scripts/Abilities` and all ability scriptable objects should be placed in `ScriptableObjects/Abilities`.  
+
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#Files) shown above. 
 * [**Ability**](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability) - an abstract class which defines the basic components of an ability.
