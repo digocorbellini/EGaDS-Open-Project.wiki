@@ -13,9 +13,9 @@ The `Ability` abstract class is part of the [Ability System](https://github.com/
 
 # Protected Methods in TriggeredAbility
 - `bool GetKeyCode()`: Returns the hotkey corresponding to the ability.
-- `bool GetKey()`: Analogous to [`InputGetKey()`](https://docs.unity3d.com/ScriptReference/Input.GetKey.html) for the ability's hotkey.
-- `bool GetKeyDown()`: Analogous to [`GetKeyDown()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyDown.html) for the ability's hotkey.
-- `bool GetKeyUp()`: Analogous to [`GetKeyUp()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyUp.html) for the ability's hotkey.
+- `bool GetKey()`: Analogous to [`Input.GetKey()`](https://docs.unity3d.com/ScriptReference/Input.GetKey.html) for the ability's hotkey.
+- `bool GetKeyDown()`: Analogous to [`Input.GetKeyDown()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyDown.html) for the ability's hotkey.
+- `bool GetKeyUp()`: Analogous to [`Input.GetKeyUp()`](https://docs.unity3d.com/ScriptReference/Input.GetKeyUp.html) for the ability's hotkey.
 
 # Virtual Methods
 - `void AbilityStart(PlayerComponents player)`: Called when the player obtains the ability. Once this is called, `Update()` and `FixedUpdate()` will begin to be called.
