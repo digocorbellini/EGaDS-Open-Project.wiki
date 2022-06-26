@@ -213,7 +213,7 @@ public override void AbilityEnd(PlayerComponents player)
 
 Now you're all done with the programming! Go back to Unity (again into the Abilities directory), right click, and select **Create** > **Abilities** > **MyAbility**. Now rename the new asset to a name of your choosing such as "MyAbility". Click on the asset, and look at the inspector panel. You should see something like this:
 
-![Inspector Panel](../blob/main/Docs/AbilitySystem/MyAbilityInspector.png|width=400px)
+[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/MyAbilityInspector.png | width=400px]]
 
 You can now edit some of the values. Those values will be saved for the asset.
 
@@ -221,7 +221,7 @@ You can now edit some of the values. Those values will be saved for the asset.
 
 For now, to add your ability to the player, we have created a script called AbilityAdder (found in [`Assets/Scripts/AbilitySystem/Example/`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Example)). Simply add this script to the player as a component, then select your ability asset in the inspector. When the game starts, you should be able to test your ability. 
 
-[[../blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
+[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
 
 If you want to add your ability to the player programmatically:
 1. Get a reference to the AbilityManager component on the player
