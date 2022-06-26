@@ -90,7 +90,7 @@ Next, we can use the `GetKeyDown()` method provided by the TriggeredAbility clas
 Once we detect a key press, we should perform some logic:
 * Set `_isRising` to `true` to mark that the ability has been activated.
 * Call `player.abilityManager.AcquireFocus(this)` to block the player from activating any other ability. For more info on focus, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus).
-* Set `FallSpeedMultiplier` to `0` so the script responsible for causing the player to fall doesn't interfere with our ability. For a list of the different modifiers abilities have access to, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability#properties).
+* Set `FallSpeedMultiplier` to `0` so the script responsible for causing the player to fall doesn't interfere with our ability. For a list of the different modifiers abilities have access to, check [the Ability class's list of properties](/digocorbellini/EGaDS-Open-Project/wiki/Ability#properties).
 * Start a timer so we know when to stop the ability
 
 Our code should now look like this:
