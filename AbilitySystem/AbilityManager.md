@@ -9,10 +9,10 @@
 # Methods
 
 - `bool AcquireFocus(Ability ability)`:  
-Called by abilities to acquire the focus on themselves. When this is set, calls to `AbilityUpdate()` and `AbilityFixedUpdate()` of all other abilities will be blocked. See [Focus](../Ability-System#focus) for more info.
+Called by abilities to acquire the focus on themselves. When this is set, calls to `AbilityUpdate()` and `AbilityFixedUpdate()` of all other abilities will be blocked. See [Focus](Ability-System#focus) for more info.
 
 - `UnacquireFocus(Ability ability)`:  
-Called by abilities to unaquire focus on themselves. `AbilityUpdate()` and `AbilityFixedUpdate()` methods of other abilities will begin to be called again. See [Focus](../Ability-System#focus) for more info.
+Called by abilities to unaquire focus on themselves. `AbilityUpdate()` and `AbilityFixedUpdate()` methods of other abilities will begin to be called again. See [Focus](Ability-System#focus) for more info.
 
 - `bool AddAbility(Ability ability, int slotIndex)`:  
 Adds `ability` at `slotIndex`. The type of `ability` will be used to infer which list it will be added to. Returns `false` if unable to add the ability.

@@ -16,7 +16,7 @@ This system is made up of the following files found in [`Assets/Scripts/AbilityS
 * [`PlayerComponents.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerComponents.cs) - Defines a C# struct which holds all of the player's components.
 * [`PlayerMovement.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerMovement.cs) - Implements the player's default movement.
 
-All ability scripts should be placed in [`Assets/Scripts/Abilities`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
+All ability scripts should be placed in [`Assets/Scripts/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#Files) shown above. 
@@ -76,7 +76,7 @@ public override void AbilityUpdate(PlayerComponents player)
 
 ## Guide/Example
 
-For a guide on how to make an example ability, check out [Creating Your First Custom Ability](../Creating-Your-First-Custom-Ability). An example is provided in [`Assets/Scripts/AbilitySystem/Example/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Example).
+For a guide on how to make an example ability, check out [Creating Your First Custom Ability](Creating-Your-First-Custom-Ability). An example is provided in [`Assets/Scripts/AbilitySystem/Example/`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Example).
 
 # Typical Workflow 
 
