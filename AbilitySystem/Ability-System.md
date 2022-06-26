@@ -74,7 +74,12 @@ public override void AbilityUpdate(PlayerComponents player)
 }
 ```
 
-# Typical Workflow
+## Guide/Example
+
+For a guide on how to make an example ability, check out [Creating Your First Custom Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Creating-Your-First-Custom-Ability). An example is provided in `Assets/Scripts/AbilitySystem/Example/`.
+
+# Typical Workflow 
+
 **1) Create an ability script**
 
 Create a new class named after your ability and extend either the `TriggeredAbility` or the `PassiveAbility` class depending on what type of ability you wish to implement. This is the class in which you will be placing your ability implementation. Both ability classes extend `Ability` which extends `ScriptableObject.` This is because all abilities will be scriptable objects, so make sure that you also add in the `[CreateAssetMenu(menuName = "Abilities/NAME_OF_YOUR_ABILITY")]` attribute above your class declaration so that instances of your ability can be made in the unity editor.
@@ -129,7 +134,3 @@ You can now modify any properties of your ability in the inspector, as shown bel
 **6) Add ability to ability manager**
 
 Now that you have an instance of your ability, you might want to test it. To see it's effect you will have to add your ability to the ability manager found on a player game object. The player game object must have a rigidbody, a collider, and an `AbilityManager` component. You must acquire a reference to the player object and then call "AddAbility()" on the `AbilityManager` component to successfully add your ability to the active list of abilities. 
-
-## Guide/Example
-
-For an guide on how to make an example ability, check out [Creating Your First Custom Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Creating-Your-First-Custom-Ability). An example is provided in `Assets/Scripts/AbilitySystem/Example/`.
