@@ -194,7 +194,7 @@ Since an ability could be removed from a player at any time, you should perform 
 
 ```csharp
 // Inside MyAbility class
-public override void AbilityStart(PlayerComponents player)
+public override void AbilityEnd(PlayerComponents player)
 {
 	if (_isRising)
 	{
