@@ -1,6 +1,6 @@
 # Introduction
 
-Hey contributor! This page will guide you through creating a movement ability for the game using the [Ability System](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System). Before trying this out on your own, please clone the project onto your computer and open it up in Unity. Once you have gone through this guide, be sure to also check out the [main documentation](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System) for the ability system for more detailed info and a typical workflow!
+Hey contributor! This page will guide you through creating a movement ability for the game using the [Ability System](../Ability-System). Before trying this out on your own, please clone the project onto your computer and open it up in Unity. Once you have gone through this guide, be sure to also check out the [main documentation](../Ability-System) for the ability system for more detailed info and a typical workflow!
 
 In this tutorial, we will more specifically be creating an ability that allows the player to rise upwards for a certain amount of time by the press of a button. Whether or not this ability would actually be incorporated into the game is up to you contributors to figure out!
 
@@ -31,7 +31,7 @@ public class MyAbility : MonoBehaviour
 }
 ```
 
-Now, change `MonoBehaviour` into either `TriggeredAbility` or `PassiveAbility`, depending on which type of ability you will be creating. A triggered ability is one triggered by the press of a key, while a passive ability does not require any input from the player. For more information about the 2 types of abilities, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#types-of-abilities). Since our ability for this tutorial, which allows the player to rise upwards, requires player input, we will be creating a **triggered ability**.
+Now, change `MonoBehaviour` into either `TriggeredAbility` or `PassiveAbility`, depending on which type of ability you will be creating. A triggered ability is one triggered by the press of a key, while a passive ability does not require any input from the player. For more information about the 2 types of abilities, check [here](../Ability-System#types-of-abilities). Since our ability for this tutorial, which allows the player to rise upwards, requires player input, we will be creating a **triggered ability**.
 
 Secondly, since abilities are [ScriptableObjects](https://docs.unity3d.com/ScriptReference/ScriptableObject.html), they can be added to the project as an asset file. To allow for this, add `[CreateAssetMenu(menuName = "Abilities/MyAbility")]` above the class declaration. 
 
@@ -85,12 +85,12 @@ public override void AbilityStart(PlayerComponents player)
 
 Since we want to activate the ability by a key press, we can check for keyboard input every frame using the `AbilityUpdate()` method, which is run every frame while the player holds the ability.
 
-Next, we can use the `GetKeyDown()` method provided by the TriggeredAbility class (not available in PassiveAbility) to check if the player just started pressing down the desired key for our ability in the current frame. For more information on the input system for abilities, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system). 
+Next, we can use the `GetKeyDown()` method provided by the TriggeredAbility class (not available in PassiveAbility) to check if the player just started pressing down the desired key for our ability in the current frame. For more information on the input system for abilities, check [here](../Ability-System#input-system). 
 
 Once we detect a key press, we should perform some logic:
 * Set `_isRising` to `true` to mark that the ability has been activated.
-* Call `player.abilityManager.AcquireFocus(this)` to block the player from activating any other ability. For more info on focus, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus).
-* Set `FallSpeedMultiplier` to `0` so the script responsible for causing the player to fall doesn't interfere with our ability. For a list of the different modifiers abilities have access to, check [the Ability class's list of properties](/digocorbellini/EGaDS-Open-Project/wiki/Ability#properties).
+* Call `player.abilityManager.AcquireFocus(this)` to block the player from activating any other ability. For more info on focus, check [here](../Ability-System#focus).
+* Set `FallSpeedMultiplier` to `0` so the script responsible for causing the player to fall doesn't interfere with our ability. For a list of the different modifiers abilities have access to, check [the Ability class's list of properties](../Ability#properties).
 * Start a timer so we know when to stop the ability
 
 Our code should now look like this:
@@ -213,7 +213,7 @@ public override void AbilityEnd(PlayerComponents player)
 
 Now you're all done with the programming! Go back to Unity (again into the Abilities directory), right click, and select **Create** > **Abilities** > **MyAbility**. Now rename the new asset to a name of your choosing such as "MyAbility". Click on the asset, and look at the inspector panel. You should see something like this:
 
-[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/MyAbilityInspector.png|width=400px]]
+[[../../blob/main/Docs/AbilitySystem/MyAbilityInspector.png|width=400px]]
 
 You can now edit some of the values. Those values will be saved for the asset.
 
@@ -221,7 +221,7 @@ You can now edit some of the values. Those values will be saved for the asset.
 
 For now, to add your ability to the player, we have created a script called AbilityAdder (found in `Assets/Scripts/AbilitySystem/Example/`). Simply add this script to the player as a component, then select your ability asset in the inspector. When the game starts, you should be able to test your ability. 
 
-[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
+[[../../blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
 
 If you want to add your ability to the player programmatically:
 1. Get a reference to the AbilityManager component on the player
@@ -235,4 +235,4 @@ Congrats! You have created your first ability! As a quick reminder, please do no
 
 If you would like to see the the finished product of this tutorial, check out `Assets/Scripts/AbilitySystem/Example/`. You're welcome to play around with it, just try not to commit your changes!
 
-Also, again, check out [here](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#typical-workflow) for a more detailed and general workflow!
+Also, again, check out [here](../Ability-System#typical-workflow) for a more detailed and general workflow!

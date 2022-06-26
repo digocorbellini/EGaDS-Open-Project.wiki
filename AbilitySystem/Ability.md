@@ -1,6 +1,6 @@
 # Description
 
-The `Ability` abstract class is part of the [Ability System](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System). `Ability` is the base class of all abilities that define how the player moves. Abilities however, should not extend the `Ability` class but instead extend either the `TriggeredAbility` or the `PassiveAbility` classes. For more information on ability types, look at this section on [Types of Abilities](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#types-of-abilities).
+The `Ability` abstract class is part of the [Ability System](../Ability-System). `Ability` is the base class of all abilities that define how the player moves. Abilities however, should not extend the `Ability` class but instead extend either the `TriggeredAbility` or the `PassiveAbility` classes. For more information on ability types, look at this section on [Types of Abilities](../Ability-System#types-of-abilities).
 
 `Ability` inherits from [`ScriptableObject`](https://docs.unity3d.com/ScriptReference/ScriptableObject.html). Thus, by adding the `CreateAssetMenu` attribute, abilities can be attached to a game object in the inspector as an asset. (See Unity documentation for `ScriptableObject` for more info).
 

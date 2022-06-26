@@ -9,12 +9,12 @@ In the game, players can pick up and drop abilities. When a player holds multipl
 ## Files 
 <!--TODO: add link to directory and files on github-->
 This system is made up of the following files found in [`Assets/Scripts/AbilitySystem/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem): 
-* `Ability.cs` - Defines the ability scriptable object. 
-* `PassiveAbility.cs` - Defines the passive ability scriptable object.
-* `TriggeredAbility.cs` - Defines the triggered ability scriptable object.
-* `AbilityManager.cs` - Defines the ability manager component added to the player game object.
-* `PlayerComponents.cs` - Defines a C# struct which holds all of the player's components.
-* `PlayerMovement.cs` - Implements the player's default movement.
+* [`Ability.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Ability.cs) - Defines the ability scriptable object. 
+* [`PassiveAbility.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PassiveAbility.cs) - Defines the passive ability scriptable object.
+* [`TriggeredAbility.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/TriggeredAbility.cs) - Defines the triggered ability scriptable object.
+* [`AbilityManager.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/AbilityManager.cs) - Defines the ability manager component added to the player game object.
+* [`PlayerComponents.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerComponents.cs) - Defines a C# struct which holds all of the player's components.
+* [`PlayerMovement.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerMovement.cs) - Implements the player's default movement.
 
 All ability scripts should be placed in [`Assets/Scripts/Abilities`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
 
@@ -76,7 +76,7 @@ public override void AbilityUpdate(PlayerComponents player)
 
 ## Guide/Example
 
-For a guide on how to make an example ability, check out [Creating Your First Custom Ability](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Creating-Your-First-Custom-Ability). An example is provided in [`Assets/Scripts/AbilitySystem/Example/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Example).
+For a guide on how to make an example ability, check out [Creating Your First Custom Ability](../Creating-Your-First-Custom-Ability). An example is provided in [`Assets/Scripts/AbilitySystem/Example/`](../../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/Example).
 
 # Typical Workflow 
 
