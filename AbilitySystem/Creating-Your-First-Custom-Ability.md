@@ -76,91 +76,66 @@ With the ability system, a player can remove an ability and add it back later. D
 public override void AbilityStart(PlayerComponents player)
 {
 	_isRising = false;
+	_isOnCooldown = false;
 	_timer = -1;
 }
 ```
 
-## 5. Detect key presses
+## 5. Activate the ability
 
-In order to detect key presses, we first set up the `AbilityUpdate()` method, which will be run every frame while the player holds the ability. 
+Since we want to activate the ability by a key press, we can check for keyboard input every frame using the `AbilityUpdate()` method, which is run every frame while the player holds the ability.
 
-Now, we can use the `GetKeyDown()` method provided by the TriggeredAbility class to check if the player just started pressing down the desired key for our ability in the current frame. For more information on the input system for abilities, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system). 
+Next, we can use the `GetKeyDown()` method provided by the TriggeredAbility class to check if the player just started pressing down the desired key for our ability in the current frame. For more information on the input system for abilities, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#input-system). 
 
-Your code should now look like something similar to this:
+Once we detect a key press, we should perform some logic:
+* Set `_isRising` to `true` to mark that the ability has been activated.
+* Call `player.abilityManager.AcquireFocus(this)` to block the player from activating any other ability. For more info on focus, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus).
+* Set `FallSpeedMultiplier` to `0` so the script responsible for causing the player to fall doesn't interfere with our ability. For a list of the different modifiers abilities have access to, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability#properties).
+* Start a timer so we know when to stop the ability
+
+Our code should now look like this:
 
 ```csharp
 // inside MyAbility class
 public override void AbilityUpdate(PlayerComponents player)
 {
-	if (GetKeyDown())
+	// also check that _isRising is false so player can't activate 
+	// the ability while it is still running
+	if (!_isRising && GetKeyDown())
 	{
-		// code in here will be run whenever the player starts pressing the key associated with this ability
+		// AcquireFocus() returns false if focus failed to be acquired, such as when 
+		// another ability is in focus and doesn't want your ability to be activated
+		if (player.abilityManager.AcquireFocus(this))
+		{
+			_isRising = true;
+
+			// modifiers might have been set in the inspector, so you should save it
+			// so you know what to set it back to after the ability finishes
+			_savedFallSpeedMultiplier = FallSpeedMultiplier;
+			FallSpeedMultiplier = 0;
+
+			_timer = _riseHeight / _riseSpeed; // start the timer
+		}
 	}
 }
 ```
 
-## 6. Activate the ability
+## 6. Apply effects on player and deactivate the ability
 
-Earlier, we created the field `_isRising`. Now, set that to true to mark that the ability has been activated.
+Making the player rise is pretty simple. We can just use the player's [transform](https://docs.unity3d.com/ScriptReference/Transform.html).
 
-Other than that, we also want to somehow block the player from activating any other ability while ours is running. To do this, pass `this` (a reference to the ability itself) to the `AcquireFocus()` method of the ability manager (`player.abilityManager`). For more info on focus, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#focus).
+We should also decrement the timer we set in the previous step, and perform some more logic to deactivate the ability:
+* Set `_isRising` to `false`
+* Reset `FallSpeedMultiplier`
 
-Finally, since the script responsible for causing the player to fall will interfere with our ability, we can use **modifiers** to change default movement behavior. In this case, we can set `FallSpeedMultiplier` of the ability to `0`. For a list of the different modifiers abilities have access to, check [here](/digocorbellini/EGaDS-Open-Project/wiki/Ability#properties).
-
-Our code should now look like this:
-
-```csharp
-// inside AbilityUpdate()
-if (GetKeyDown())
-{
-	// AcquireFocus() returns false if focus failed to be acquired, such as when 
-	// another ability is in focus and doesn't want your ability to be activated
-	if (player.abilityManager.AcquireFocus(this))
-	{
-		_isRising = true;
-
-		// modifiers might have been set in the inspector, so you should save it
-		// so you know what to set it back to after the ability finishes
-		_savedFallSpeedMultiplier = FallSpeedMultiplier;
-
-		FallSpeedMultiplier = 0;
-	}
-}
-```
-
-## 7. Apply effects on player
-
-Making the player rise is pretty simple. We can just use the player's [transform](https://docs.unity3d.com/ScriptReference/Transform.html). Also, the player should not be able to activate the ability while it is rising, so let us check for that too.
+Inside `AbilityUpdate()`, we should now also have this:
 
 ```csharp
 // inside AbilityUpdate()
-// merged the 2 if statements to compact it
-if (!_isRising && GetKeyDown() && player.abilityManager.AcquireFocus(this))
-{
-	// set _isRising and FallSpeedMultiplier
-}
 if (_isRising)
 {
 	// move player up (don't forget to scale the speed with deltaTime!)
 	player.transform.position += new Vector3(0, _riseSpeed*Time.deltaTime);
-}
-```
-
-## 8. Deactivate the ability
-
-To finish running an ability, we can use a simple timer system. For our ability, the time until the ability ends can be calculated with `_riseHeight` and `_riseSpeed`:
-
-```csharp
-// inside AbilityUpdate()
-if (!_isRising && GetKeyDown() && player.abilityManager.AcquireFocus(this))
-{
-	// set _isRising and FallSpeedMultiplier
-
-	_timer = _riseHeight / _riseSpeed; // start the timer
-}
-if (_isRising)
-{
-	// move player up
 
 	_timer -= Time.deltaTime; // progress the timer
 	
@@ -172,30 +147,39 @@ if (_isRising)
 }
 ```
 
-## 9. Create a cooldown
+## 7. Create a cooldown
 
 Of course, we don't want the player to keep spamming the rise key to continuously go up all the way into the sky! One way we can prevent this is by adding a cooldown system. To do this, we can use the same `_timer` we used for ability deactivation for this:
 
 ```csharp
 // in AbilityUpdate()
+// check that ability isn't in cooldown
 if (!_isInCooldown && !_isRising && GetKeyDown() && player.abilityManager.AcquireFocus(this))
 {
-	// set _isRising and FallSpeedMultiplier and start timer
+	_isRising = true;
+	_savedFallSpeedMultiplier = FallSpeedMultiplier;
+	FallSpeedMultiplier = 0;
+
+	_timer = _riseHeight / _riseSpeed;
 }
 if (_isRising)
 {
-	// move player up and progress timer
-	
-	if (_timer < 0) // deactivate the ability
-	{
-		// reset _isRising and FallSpeedMultiplier
+	player.transform.position += new Vector3(0, _riseSpeed*Time.deltaTime);
 
+	_timer -= Time.deltaTime;
+	if (_timer < 0)
+	{
+		_isRising = false;
+		FallSpeedMultiplier = _savedFallSpeedMultiplier;
+
+		// start cooldown
 		_isInCooldown = true;
-		_timer = _cooldownTime
+		_timer = _cooldownTime;
 	}
 }
 if (_isInCooldown)
 {
+	// progress timer and end cooldown
 	_timer -= Time.deltaTime;
 	if (_timer < 0)
 	{
@@ -203,3 +187,39 @@ if (_isInCooldown)
 	}
 }
 ```
+
+## 8. Create ending logic
+
+Since an ability could be removed from a player at any time, you should perform logic when it is removed, so things don't break with the player. To do this, use the `AbilityEnd()` method, which is called when the player loses the ability:
+
+```csharp
+// Inside MyAbility class
+public override void AbilityStart(PlayerComponents player)
+{
+	if (_isRising)
+	{
+		// allow the player to start falling again
+		FallSpeedMultiplier = _savedFallSpeedMultiplier
+	}
+}
+```
+
+## 9. Create an ability asset
+
+Now you're all done with the programming! Go back to Unity (again into the Abilities directory), right click, and select **Create** > **Abilities** > **MyAbility**. Now rename the new asset to a name of your choosing such as "MyAbility". Click on the asset, and look at the inspector panel. You should see something like this:
+
+[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/MyAbilityInspector.png|width=400px]]
+
+You can now edit some of the values. Those values will be saved for the asset.
+
+## 10. Add the ability to the player
+
+For now, to add your ability to the player, we have created a script called AbilityAdder (found in `Assets/Scripts/AbilitySystem/Example/`). Simply add this script to the player as a component, then select your ability asset in the inspector. When the game starts, you should be able to test your ability.
+
+[[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
+
+# Conclusion
+
+Congrats! You have created your first ability! As a quick reminder, please do not commit your ability or any changes you made in the project related to it if you are only trying things out or testing.
+
+If you would like to see the the finished product of this tutorial, check out `Assets/Scripts/AbilitySystem/Example/`. You're welcome to play around with it, just try not to commit your changes!
