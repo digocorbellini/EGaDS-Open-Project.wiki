@@ -204,6 +204,7 @@ public override void AbilityEnd(PlayerComponents player)
 	{
 		// allow the player to start falling again
 		FallSpeedMultiplier = _savedFallSpeedMultiplier;
+		player.abilityManager.UnacquireFocus(this);
 	}
 }
 ```
