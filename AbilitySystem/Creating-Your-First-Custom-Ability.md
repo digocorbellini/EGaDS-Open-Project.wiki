@@ -214,7 +214,13 @@ You can now edit some of the values. Those values will be saved for the asset.
 
 ## 10. Add the ability to the player
 
-For now, to add your ability to the player, we have created a script called AbilityAdder (found in `Assets/Scripts/AbilitySystem/Example/`). Simply add this script to the player as a component, then select your ability asset in the inspector. When the game starts, you should be able to test your ability.
+For now, to add your ability to the player, we have created a script called AbilityAdder (found in `Assets/Scripts/AbilitySystem/Example/`). Simply add this script to the player as a component, then select your ability asset in the inspector. When the game starts, you should be able to test your ability. 
+
+If you want to add your ability to the player programmatically:
+1. Get a reference to the AbilityManager component on the player
+2. Create a SerializeField ability so you can get a reference to your ability through the inspector
+3. Call `abilityManager.SetTriggeredAbilityCount(count)` or `abilityManager.setPassiveAbilityCount(count)` to make sure there is enough space to add an ability
+4. Call `abilityManager.AddAbility(ability, index)` (make sure index < `count`)
 
 [[https://github.com/digocorbellini/EGaDS-Open-Project/blob/main/Docs/AbilitySystem/AbilityAdder.png|width=300px]]
 
@@ -223,3 +229,5 @@ For now, to add your ability to the player, we have created a script called Abil
 Congrats! You have created your first ability! As a quick reminder, please do not commit your ability or any changes you made in the project related to it if you are only trying things out or testing.
 
 If you would like to see the the finished product of this tutorial, check out `Assets/Scripts/AbilitySystem/Example/`. You're welcome to play around with it, just try not to commit your changes!
+
+Also, again, check out [here](https://github.com/digocorbellini/EGaDS-Open-Project/wiki/Ability-System#typical-workflow) for a more detailed and general workflow!
