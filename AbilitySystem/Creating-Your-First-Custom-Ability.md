@@ -127,6 +127,7 @@ Making the player rise is pretty simple. We can just use the player's [transform
 We should also decrement the timer we set in the previous step, and perform some more logic to deactivate the ability:
 * Set `_isRising` to `false`
 * Reset `FallSpeedMultiplier`
+* Unaquire focus with `player.abilityManager.UnaquireFocus(this)`
 
 Inside `AbilityUpdate()`, we should now also have this:
 
@@ -141,8 +142,11 @@ if (_isRising)
 	
 	if (_timer < 0) // deactivate the ability
 	{
-		_isRising = false;
-		FallSpeedMultiplier = _savedFallSpeedMultiplier;
+		if (player.abilityManager.UnacquireFocus(this))
+		{
+			_isRising = false;
+			FallSpeedMultiplier = _savedFallSpeedMultiplier;
+		}
 	}
 }
 ```
@@ -167,7 +171,7 @@ if (_isRising)
 	player.transform.position += new Vector3(0, _riseSpeed*Time.deltaTime);
 
 	_timer -= Time.deltaTime;
-	if (_timer < 0)
+	if (_timer < 0 && player.abilityManager.UnacquireFocus(this))
 	{
 		_isRising = false;
 		FallSpeedMultiplier = _savedFallSpeedMultiplier;
@@ -199,7 +203,7 @@ public override void AbilityEnd(PlayerComponents player)
 	if (_isRising)
 	{
 		// allow the player to start falling again
-		FallSpeedMultiplier = _savedFallSpeedMultiplier
+		FallSpeedMultiplier = _savedFallSpeedMultiplier;
 	}
 }
 ```
