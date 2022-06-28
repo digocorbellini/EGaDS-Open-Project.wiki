@@ -7,6 +7,8 @@
 - `KeyCode[] PASSIVE_ABILITY_KEY_CODES`: Defines the hotkey for each passive ability slot
 
 # Properties
+- `IList<TriggeredAbility> TriggeredAbilities`: The list of triggered abilities the player holds
+- `IList<PassiveAbility> PassiveAbilities`: The list of passive abilities the player holds
 - `float SpeedMultiplier`: The total multiplier applied to left-right movement speed in tiles per second.
 - `float FallSpeedMultiplier`: The total multiplier applied to maximum fall speed in tiles per second.
 - `float JumpHeightAddend`: The total number of tiles added to jump height.
