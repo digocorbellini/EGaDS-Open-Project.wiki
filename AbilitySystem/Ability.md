@@ -8,6 +8,7 @@ The `Ability` abstract class is part of the [Ability System](Ability-System). `A
 - `int SlotIndex`: The slot index the ability is held in. If equal to `-1`, then the ability is not in a slot.
 - `float SpeedMultiplier`: Multiplier applied to player left-right movement speed, in tiles per second.
 - `float FallSpeedMultiplier`: Multiplier applied to the maximum speed the player falls at, in tiles per second.
+- `float WallSlideMultiplier`: Multiplier applied to the speed the player slides down while on a wall, in tiles per second.
 - `float JumpHeightAddend`: Number of tiles added to player jump height.
 - `float AirJumpAddend`: Number of extra jumps the player can perform in the air.
 

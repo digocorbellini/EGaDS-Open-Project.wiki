@@ -11,6 +11,7 @@
 - `IList<PassiveAbility> PassiveAbilities`: The list of passive abilities the player holds
 - `float SpeedMultiplier`: The total multiplier applied to left-right movement speed in tiles per second.
 - `float FallSpeedMultiplier`: The total multiplier applied to maximum fall speed in tiles per second.
+- `float WallSlideMultiplier`: The total multiplier applied to wall slide speed in tiles per second
 - `float JumpHeightAddend`: The total number of tiles added to jump height.
 - `int AirJumpAddend`: The total number of air jumps.
 

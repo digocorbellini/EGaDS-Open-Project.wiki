@@ -14,7 +14,7 @@ This system is made up of the following files found in [`Assets/Scripts/AbilityS
 * [`TriggeredAbility.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/TriggeredAbility.cs) - Defines the triggered ability scriptable object.
 * [`AbilityManager.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/AbilityManager.cs) - Defines the ability manager component added to the player game object.
 * [`PlayerComponents.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerComponents.cs) - Defines a C# struct which holds all of the player's components.
-* [`PlayerMovement.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerMovement.cs) - Implements the player's default movement.
+* [`PlayerController.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerController.cs) - Implements the player's default movement.
 
 All ability scripts should be placed in [`Assets/Scripts/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
 
@@ -24,8 +24,8 @@ Below is a list of all of the classes present in the system. The methods within 
 * **TriggeredAbility** - an abstract class which all **triggered abilities** must extend.
 * **PassiveAbility** - an abstract class which all **passive abilities** must extend.
 * **PlayerComponents** - a regular C# struct which serves as a data container for all of the player's components. It is passed to all of the Ability functions by the ability manager so that abilities may have access to all of the player's components.
-* [**AbilityManager**](AbilityManager) - a MonoBehaviour class which implements the ability manager. Attached to the player gameObject.
-* **PlayerMovement** - a MonoBehaviour class which implements the basic player movement (walking, jumping, and wall jumping). Attached to the player gameObject.
+* [**AbilityManager**](AbilityManager) - a MonoBehaviour class attached to the player which implements the ability manager.
+* [**PlayerController**](PlayerController) - a MonoBehaviour class attached to the player which implements the basic player movement (walking, jumping, and wall jumping). Also provides some useful methods for telling the player's state
 
 # How to use the system
 
