@@ -16,7 +16,7 @@ This system is made up of the following files found in [`Assets/Scripts/AbilityS
 * [`PlayerComponents.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerComponents.cs) - Defines a C# struct which holds all of the player's components.
 * [`PlayerController.cs`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/AbilitySystem/PlayerController.cs) - Implements the player's default movement.
 
-All ability scripts should be placed in [`Assets/Scripts/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
+These scripts should not be modified, and all new ability scripts should be placed in [`Assets/Scripts/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/Scripts/Abilities) and all ability scriptable objects should be placed in [`Assets/ScriptableObjects/Abilities`](../tree/main/EGaDS!%20Open%20Project%20Game/Assets/ScriptableObjects/Abilities).  
 
 ## Declarations
 Below is a list of all of the classes present in the system. The methods within each class should be properly commented, so for more information on their use, check the [files](#Files) shown above. 
